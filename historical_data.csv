@@ -1,0 +1,103 @@
+route_id,route_name,date,time_slot,passenger_count,delay_minutes,vehicle_type,start_stop,end_stop,distance_km,fare_inr,weather,day_type
+TSRTC-5,Secunderabad to Charminar,2025-01-01,06:00-07:00,45,2,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekday
+TSRTC-5,Secunderabad to Charminar,2025-01-01,07:00-08:00,112,8,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekday
+TSRTC-5,Secunderabad to Charminar,2025-01-01,08:00-09:00,145,15,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekday
+TSRTC-5,Secunderabad to Charminar,2025-01-01,09:00-10:00,130,10,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekday
+TSRTC-5,Secunderabad to Charminar,2025-01-01,10:00-11:00,80,3,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekday
+TSRTC-5,Secunderabad to Charminar,2025-01-01,11:00-12:00,65,2,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekday
+TSRTC-5,Secunderabad to Charminar,2025-01-01,12:00-13:00,90,5,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekday
+TSRTC-5,Secunderabad to Charminar,2025-01-01,13:00-14:00,75,3,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekday
+TSRTC-5,Secunderabad to Charminar,2025-01-01,14:00-15:00,70,2,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekday
+TSRTC-5,Secunderabad to Charminar,2025-01-01,15:00-16:00,95,4,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekday
+TSRTC-5,Secunderabad to Charminar,2025-01-01,16:00-17:00,125,7,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekday
+TSRTC-5,Secunderabad to Charminar,2025-01-01,17:00-18:00,150,12,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekday
+TSRTC-5,Secunderabad to Charminar,2025-01-01,18:00-19:00,148,18,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekday
+TSRTC-5,Secunderabad to Charminar,2025-01-01,19:00-20:00,110,9,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekday
+TSRTC-5,Secunderabad to Charminar,2025-01-01,20:00-21:00,70,3,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekday
+METRO-BLUE,Miyapur to LB Nagar,2025-01-01,06:00-07:00,200,0,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekday
+METRO-BLUE,Miyapur to LB Nagar,2025-01-01,07:00-08:00,480,1,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekday
+METRO-BLUE,Miyapur to LB Nagar,2025-01-01,08:00-09:00,620,2,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekday
+METRO-BLUE,Miyapur to LB Nagar,2025-01-01,09:00-10:00,580,1,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekday
+METRO-BLUE,Miyapur to LB Nagar,2025-01-01,10:00-11:00,310,0,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekday
+METRO-BLUE,Miyapur to LB Nagar,2025-01-01,11:00-12:00,270,0,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekday
+METRO-BLUE,Miyapur to LB Nagar,2025-01-01,12:00-13:00,330,0,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekday
+METRO-BLUE,Miyapur to LB Nagar,2025-01-01,13:00-14:00,290,0,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekday
+METRO-BLUE,Miyapur to LB Nagar,2025-01-01,14:00-15:00,280,0,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekday
+METRO-BLUE,Miyapur to LB Nagar,2025-01-01,15:00-16:00,350,1,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekday
+METRO-BLUE,Miyapur to LB Nagar,2025-01-01,16:00-17:00,490,1,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekday
+METRO-BLUE,Miyapur to LB Nagar,2025-01-01,17:00-18:00,640,2,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekday
+METRO-BLUE,Miyapur to LB Nagar,2025-01-01,18:00-19:00,660,3,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekday
+METRO-BLUE,Miyapur to LB Nagar,2025-01-01,19:00-20:00,520,1,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekday
+METRO-BLUE,Miyapur to LB Nagar,2025-01-01,20:00-21:00,310,0,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekday
+METRO-RED,Ameerpet to Nagole,2025-01-01,06:00-07:00,180,0,Metro,Ameerpet,Nagole,16.1,40,Clear,Weekday
+METRO-RED,Ameerpet to Nagole,2025-01-01,07:00-08:00,430,1,Metro,Ameerpet,Nagole,16.1,40,Clear,Weekday
+METRO-RED,Ameerpet to Nagole,2025-01-01,08:00-09:00,570,2,Metro,Ameerpet,Nagole,16.1,40,Clear,Weekday
+METRO-RED,Ameerpet to Nagole,2025-01-01,09:00-10:00,540,1,Metro,Ameerpet,Nagole,16.1,40,Clear,Weekday
+METRO-RED,Ameerpet to Nagole,2025-01-01,10:00-11:00,280,0,Metro,Ameerpet,Nagole,16.1,40,Clear,Weekday
+METRO-RED,Ameerpet to Nagole,2025-01-01,12:00-13:00,300,0,Metro,Ameerpet,Nagole,16.1,40,Clear,Weekday
+METRO-RED,Ameerpet to Nagole,2025-01-01,17:00-18:00,590,2,Metro,Ameerpet,Nagole,16.1,40,Clear,Weekday
+METRO-RED,Ameerpet to Nagole,2025-01-01,18:00-19:00,620,3,Metro,Ameerpet,Nagole,16.1,40,Clear,Weekday
+METRO-RED,Ameerpet to Nagole,2025-01-01,19:00-20:00,480,1,Metro,Ameerpet,Nagole,16.1,40,Clear,Weekday
+TSRTC-10,Kukatpally to Mehdipatnam,2025-01-01,06:00-07:00,55,3,Bus,Kukatpally,Mehdipatnam,18.5,35,Clear,Weekday
+TSRTC-10,Kukatpally to Mehdipatnam,2025-01-01,07:00-08:00,130,12,Bus,Kukatpally,Mehdipatnam,18.5,35,Clear,Weekday
+TSRTC-10,Kukatpally to Mehdipatnam,2025-01-01,08:00-09:00,155,20,Bus,Kukatpally,Mehdipatnam,18.5,35,Clear,Weekday
+TSRTC-10,Kukatpally to Mehdipatnam,2025-01-01,09:00-10:00,140,14,Bus,Kukatpally,Mehdipatnam,18.5,35,Clear,Weekday
+TSRTC-10,Kukatpally to Mehdipatnam,2025-01-01,10:00-11:00,85,4,Bus,Kukatpally,Mehdipatnam,18.5,35,Clear,Weekday
+TSRTC-10,Kukatpally to Mehdipatnam,2025-01-01,12:00-13:00,95,5,Bus,Kukatpally,Mehdipatnam,18.5,35,Clear,Weekday
+TSRTC-10,Kukatpally to Mehdipatnam,2025-01-01,17:00-18:00,160,22,Bus,Kukatpally,Mehdipatnam,18.5,35,Clear,Weekday
+TSRTC-10,Kukatpally to Mehdipatnam,2025-01-01,18:00-19:00,152,18,Bus,Kukatpally,Mehdipatnam,18.5,35,Clear,Weekday
+TSRTC-10,Kukatpally to Mehdipatnam,2025-01-01,19:00-20:00,115,8,Bus,Kukatpally,Mehdipatnam,18.5,35,Clear,Weekday
+TSRTC-217,Dilsukhnagar to Hitech City,2025-01-01,06:00-07:00,60,4,Bus,Dilsukhnagar,Hitech City,22.3,40,Clear,Weekday
+TSRTC-217,Dilsukhnagar to Hitech City,2025-01-01,07:00-08:00,140,14,Bus,Dilsukhnagar,Hitech City,22.3,40,Clear,Weekday
+TSRTC-217,Dilsukhnagar to Hitech City,2025-01-01,08:00-09:00,165,22,Bus,Dilsukhnagar,Hitech City,22.3,40,Clear,Weekday
+TSRTC-217,Dilsukhnagar to Hitech City,2025-01-01,09:00-10:00,148,16,Bus,Dilsukhnagar,Hitech City,22.3,40,Clear,Weekday
+TSRTC-217,Dilsukhnagar to Hitech City,2025-01-01,10:00-11:00,90,5,Bus,Dilsukhnagar,Hitech City,22.3,40,Clear,Weekday
+TSRTC-217,Dilsukhnagar to Hitech City,2025-01-01,17:00-18:00,170,25,Bus,Dilsukhnagar,Hitech City,22.3,40,Clear,Weekday
+TSRTC-217,Dilsukhnagar to Hitech City,2025-01-01,18:00-19:00,162,20,Bus,Dilsukhnagar,Hitech City,22.3,40,Clear,Weekday
+METRO-GREEN,MGBS to Falaknuma,2025-01-01,06:00-07:00,90,0,Metro,MGBS,Falaknuma,7.5,20,Clear,Weekday
+METRO-GREEN,MGBS to Falaknuma,2025-01-01,07:00-08:00,210,1,Metro,MGBS,Falaknuma,7.5,20,Clear,Weekday
+METRO-GREEN,MGBS to Falaknuma,2025-01-01,08:00-09:00,290,1,Metro,MGBS,Falaknuma,7.5,20,Clear,Weekday
+METRO-GREEN,MGBS to Falaknuma,2025-01-01,09:00-10:00,265,1,Metro,MGBS,Falaknuma,7.5,20,Clear,Weekday
+METRO-GREEN,MGBS to Falaknuma,2025-01-01,12:00-13:00,160,0,Metro,MGBS,Falaknuma,7.5,20,Clear,Weekday
+METRO-GREEN,MGBS to Falaknuma,2025-01-01,17:00-18:00,300,1,Metro,MGBS,Falaknuma,7.5,20,Clear,Weekday
+METRO-GREEN,MGBS to Falaknuma,2025-01-01,18:00-19:00,315,2,Metro,MGBS,Falaknuma,7.5,20,Clear,Weekday
+TSRTC-5,Secunderabad to Charminar,2025-01-04,07:00-08:00,75,3,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekend
+TSRTC-5,Secunderabad to Charminar,2025-01-04,08:00-09:00,90,4,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekend
+TSRTC-5,Secunderabad to Charminar,2025-01-04,10:00-11:00,110,5,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekend
+TSRTC-5,Secunderabad to Charminar,2025-01-04,12:00-13:00,130,6,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekend
+TSRTC-5,Secunderabad to Charminar,2025-01-04,16:00-17:00,140,8,Bus,Secunderabad,Charminar,14.2,30,Clear,Weekend
+METRO-BLUE,Miyapur to LB Nagar,2025-01-04,09:00-10:00,380,0,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekend
+METRO-BLUE,Miyapur to LB Nagar,2025-01-04,11:00-12:00,420,1,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekend
+METRO-BLUE,Miyapur to LB Nagar,2025-01-04,13:00-14:00,460,1,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekend
+METRO-BLUE,Miyapur to LB Nagar,2025-01-04,15:00-16:00,490,1,Metro,Miyapur,LB Nagar,27.5,50,Clear,Weekend
+TSRTC-5,Secunderabad to Charminar,2025-01-07,08:00-09:00,135,14,Bus,Secunderabad,Charminar,14.2,30,Rain,Weekday
+TSRTC-5,Secunderabad to Charminar,2025-01-07,09:00-10:00,120,20,Bus,Secunderabad,Charminar,14.2,30,Rain,Weekday
+TSRTC-10,Kukatpally to Mehdipatnam,2025-01-07,08:00-09:00,142,28,Bus,Kukatpally,Mehdipatnam,18.5,35,Rain,Weekday
+TSRTC-10,Kukatpally to Mehdipatnam,2025-01-07,09:00-10:00,130,22,Bus,Kukatpally,Mehdipatnam,18.5,35,Rain,Weekday
+METRO-BLUE,Miyapur to LB Nagar,2025-01-07,08:00-09:00,700,3,Metro,Miyapur,LB Nagar,27.5,50,Rain,Weekday
+METRO-BLUE,Miyapur to LB Nagar,2025-01-07,09:00-10:00,680,2,Metro,Miyapur,LB Nagar,27.5,50,Rain,Weekday
+TSRTC-5L,Jubilee Bus Station to Uppal,2025-01-01,06:00-07:00,50,3,Bus,Jubilee Bus Station,Uppal,15.8,30,Clear,Weekday
+TSRTC-5L,Jubilee Bus Station to Uppal,2025-01-01,07:00-08:00,120,10,Bus,Jubilee Bus Station,Uppal,15.8,30,Clear,Weekday
+TSRTC-5L,Jubilee Bus Station to Uppal,2025-01-01,08:00-09:00,148,18,Bus,Jubilee Bus Station,Uppal,15.8,30,Clear,Weekday
+TSRTC-5L,Jubilee Bus Station to Uppal,2025-01-01,17:00-18:00,155,20,Bus,Jubilee Bus Station,Uppal,15.8,30,Clear,Weekday
+TSRTC-5L,Jubilee Bus Station to Uppal,2025-01-01,18:00-19:00,140,15,Bus,Jubilee Bus Station,Uppal,15.8,30,Clear,Weekday
+TSRTC-119,Majestic to Gachibowli,2025-01-01,06:00-07:00,48,2,Bus,Majestic,Gachibowli,19.2,35,Clear,Weekday
+TSRTC-119,Majestic to Gachibowli,2025-01-01,07:00-08:00,118,11,Bus,Majestic,Gachibowli,19.2,35,Clear,Weekday
+TSRTC-119,Majestic to Gachibowli,2025-01-01,08:00-09:00,150,19,Bus,Majestic,Gachibowli,19.2,35,Clear,Weekday
+TSRTC-119,Majestic to Gachibowli,2025-01-01,09:00-10:00,133,13,Bus,Majestic,Gachibowli,19.2,35,Clear,Weekday
+TSRTC-119,Majestic to Gachibowli,2025-01-01,17:00-18:00,158,23,Bus,Majestic,Gachibowli,19.2,35,Clear,Weekday
+TSRTC-119,Majestic to Gachibowli,2025-01-01,18:00-19:00,145,17,Bus,Majestic,Gachibowli,19.2,35,Clear,Weekday
+MMTS-1,Lingampally to Secunderabad,2025-01-01,06:00-07:00,160,2,Train,Lingampally,Secunderabad,25.0,30,Clear,Weekday
+MMTS-1,Lingampally to Secunderabad,2025-01-01,07:00-08:00,380,5,Train,Lingampally,Secunderabad,25.0,30,Clear,Weekday
+MMTS-1,Lingampally to Secunderabad,2025-01-01,08:00-09:00,510,8,Train,Lingampally,Secunderabad,25.0,30,Clear,Weekday
+MMTS-1,Lingampally to Secunderabad,2025-01-01,09:00-10:00,490,6,Train,Lingampally,Secunderabad,25.0,30,Clear,Weekday
+MMTS-1,Lingampally to Secunderabad,2025-01-01,10:00-11:00,260,2,Train,Lingampally,Secunderabad,25.0,30,Clear,Weekday
+MMTS-1,Lingampally to Secunderabad,2025-01-01,17:00-18:00,520,9,Train,Lingampally,Secunderabad,25.0,30,Clear,Weekday
+MMTS-1,Lingampally to Secunderabad,2025-01-01,18:00-19:00,535,10,Train,Lingampally,Secunderabad,25.0,30,Clear,Weekday
+MMTS-1,Lingampally to Secunderabad,2025-01-01,19:00-20:00,420,5,Train,Lingampally,Secunderabad,25.0,30,Clear,Weekday
+MMTS-2,Hyderabad to Falaknuma,2025-01-01,06:00-07:00,110,3,Train,Hyderabad,Falaknuma,10.5,20,Clear,Weekday
+MMTS-2,Hyderabad to Falaknuma,2025-01-01,07:00-08:00,280,6,Train,Hyderabad,Falaknuma,10.5,20,Clear,Weekday
+MMTS-2,Hyderabad to Falaknuma,2025-01-01,08:00-09:00,390,9,Train,Hyderabad,Falaknuma,10.5,20,Clear,Weekday
+MMTS-2,Hyderabad to Falaknuma,2025-01-01,09:00-10:00,365,7,Train,Hyderabad,Falaknuma,10.5,20,Clear,Weekday
+MMTS-2,Hyderabad to Falaknuma,2025-01-01,17:00-18:00,400,8,Train,Hyderabad,Falaknuma,10.5,20,Clear,Weekday
+MMTS-2,Hyderabad to Falaknuma,2025-01-01,18:00-19:00,415,10,Train,Hyderabad,Falaknuma,10.5,20,Clear,Weekday

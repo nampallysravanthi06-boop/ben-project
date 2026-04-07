@@ -1,0 +1,32 @@
+route_id,date,time_slot,location,congestion_level,avg_speed_kmph,incident_type,weather,delay_caused_minutes
+TSRTC-5,2025-01-01,08:00-09:00,Secunderabad Junction,High,12,Peak Traffic,Clear,15
+TSRTC-5,2025-01-01,09:00-10:00,Paradise Circle,High,10,Peak Traffic,Clear,12
+TSRTC-5,2025-01-01,18:00-19:00,Abids,Critical,8,Evening Rush,Clear,20
+TSRTC-10,2025-01-01,08:00-09:00,KPHB Junction,High,11,Peak Traffic,Clear,18
+TSRTC-10,2025-01-01,09:00-10:00,Kukatpally,High,13,Peak Traffic,Clear,14
+TSRTC-10,2025-01-01,18:00-19:00,Mehdipatnam,Critical,7,Evening Rush,Clear,22
+TSRTC-217,2025-01-01,08:00-09:00,LB Nagar,High,10,Peak Traffic,Clear,20
+TSRTC-217,2025-01-01,09:00-10:00,Dilsukhnagar,Critical,8,Peak Traffic,Clear,18
+TSRTC-217,2025-01-01,18:00-19:00,Hitech City,Critical,6,Evening Rush,Clear,25
+TSRTC-119,2025-01-01,08:00-09:00,Punjagutta,High,11,Peak Traffic,Clear,17
+TSRTC-119,2025-01-01,18:00-19:00,Gachibowli Junction,Critical,7,Evening Rush,Clear,24
+METRO-BLUE,2025-01-01,08:00-09:00,Ameerpet,Medium,45,Platform Crowd,Clear,2
+METRO-BLUE,2025-01-01,18:00-19:00,Hitech City,High,35,Platform Crowd,Clear,3
+METRO-RED,2025-01-01,08:00-09:00,MGBS,Medium,48,Platform Crowd,Clear,2
+METRO-GREEN,2025-01-01,08:00-09:00,MGBS,Low,60,Normal,Clear,0
+MMTS-1,2025-01-01,08:00-09:00,Begumpet,Medium,40,Signal Hold,Clear,5
+MMTS-1,2025-01-01,18:00-19:00,Secunderabad,Medium,38,Platform Crowd,Clear,6
+TSRTC-5,2025-01-07,08:00-09:00,Secunderabad Junction,Critical,6,Rain + Traffic,Rain,28
+TSRTC-5,2025-01-07,09:00-10:00,Paradise Circle,Critical,5,Rain + Traffic,Rain,32
+TSRTC-10,2025-01-07,08:00-09:00,KPHB Junction,Critical,5,Rain + Traffic,Rain,30
+TSRTC-217,2025-01-07,08:00-09:00,LB Nagar,Critical,4,Rain + Accident,Rain,40
+METRO-BLUE,2025-01-07,08:00-09:00,Ameerpet,High,30,Rain Overflow,Rain,5
+TSRTC-5,2025-01-04,10:00-11:00,Charminar,Medium,20,Weekend Market,Clear,8
+TSRTC-5,2025-01-04,12:00-13:00,Charminar,High,14,Weekend Market,Clear,12
+TSRTC-119,2025-01-04,12:00-13:00,Gachibowli,Low,35,Normal,Clear,2
+METRO-BLUE,2025-01-04,11:00-12:00,Ameerpet,Medium,42,Normal,Clear,1
+TSRTC-10,2025-01-02,08:00-09:00,Kukatpally,High,12,Peak Traffic,Clear,16
+TSRTC-119,2025-01-02,08:00-09:00,Punjagutta,High,10,Peak Traffic,Clear,19
+MMTS-2,2025-01-02,08:00-09:00,Hyderabad Central,Medium,42,Normal,Clear,4
+TSRTC-5L,2025-01-01,08:00-09:00,Uppal,High,11,Peak Traffic,Clear,16
+TSRTC-5L,2025-01-01,18:00-19:00,Jubilee Bus Station,High,10,Evening Rush,Clear,18

@@ -1,0 +1,97 @@
+[
+  {
+    "route_id": "TSRTC-5",
+    "route_name": "Secunderabad to Charminar",
+    "transport_mode": "Bus",
+    "total_distance_km": 14.2,
+    "avg_journey_time_min": 55,
+    "fare_inr": 30,
+    "stops": [
+      {"stop_id": "S001", "name": "Secunderabad Bus Stand", "lat": 17.4399, "lng": 78.4983, "avg_boarding": 45, "avg_alighting": 5},
+      {"stop_id": "S002", "name": "Paradise Circle", "lat": 17.4326, "lng": 78.4713, "avg_boarding": 30, "avg_alighting": 12},
+      {"stop_id": "S003", "name": "RTC X Roads", "lat": 17.4286, "lng": 78.4487, "avg_boarding": 20, "avg_alighting": 15},
+      {"stop_id": "S004", "name": "Narayanguda", "lat": 17.4019, "lng": 78.4891, "avg_boarding": 18, "avg_alighting": 20},
+      {"stop_id": "S005", "name": "Abids", "lat": 17.3931, "lng": 78.4740, "avg_boarding": 25, "avg_alighting": 22},
+      {"stop_id": "S006", "name": "Charminar", "lat": 17.3616, "lng": 78.4747, "avg_boarding": 5, "avg_alighting": 40}
+    ]
+  },
+  {
+    "route_id": "METRO-BLUE",
+    "route_name": "Miyapur to LB Nagar",
+    "transport_mode": "Metro",
+    "total_distance_km": 27.5,
+    "avg_journey_time_min": 45,
+    "fare_inr": 50,
+    "stops": [
+      {"stop_id": "M001", "name": "Miyapur", "lat": 17.4945, "lng": 78.3524, "avg_boarding": 280, "avg_alighting": 30},
+      {"stop_id": "M002", "name": "JNTU", "lat": 17.4931, "lng": 78.3904, "avg_boarding": 210, "avg_alighting": 80},
+      {"stop_id": "M003", "name": "Kukatpally", "lat": 17.4849, "lng": 78.3996, "avg_boarding": 180, "avg_alighting": 120},
+      {"stop_id": "M004", "name": "Balanagar", "lat": 17.4636, "lng": 78.4187, "avg_boarding": 120, "avg_alighting": 90},
+      {"stop_id": "M005", "name": "Moosapet", "lat": 17.4543, "lng": 78.4282, "avg_boarding": 100, "avg_alighting": 85},
+      {"stop_id": "M006", "name": "Bharat Nagar", "lat": 17.4428, "lng": 78.4394, "avg_boarding": 90, "avg_alighting": 70},
+      {"stop_id": "M007", "name": "Erragadda", "lat": 17.4406, "lng": 78.4354, "avg_boarding": 110, "avg_alighting": 90},
+      {"stop_id": "M008", "name": "ESI Hospital", "lat": 17.4358, "lng": 78.4408, "avg_boarding": 95, "avg_alighting": 100},
+      {"stop_id": "M009", "name": "SR Nagar", "lat": 17.4376, "lng": 78.4471, "avg_boarding": 85, "avg_alighting": 95},
+      {"stop_id": "M010", "name": "Ameerpet", "lat": 17.4374, "lng": 78.4487, "avg_boarding": 350, "avg_alighting": 300},
+      {"stop_id": "M011", "name": "Punjagutta", "lat": 17.4262, "lng": 78.4490, "avg_boarding": 150, "avg_alighting": 140},
+      {"stop_id": "M012", "name": "Irrum Manzil", "lat": 17.4187, "lng": 78.4543, "avg_boarding": 80, "avg_alighting": 75},
+      {"stop_id": "M013", "name": "Khairatabad", "lat": 17.4167, "lng": 78.4610, "avg_boarding": 100, "avg_alighting": 95},
+      {"stop_id": "M014", "name": "Lakdi-ka-pul", "lat": 17.4146, "lng": 78.4668, "avg_boarding": 90, "avg_alighting": 85},
+      {"stop_id": "M015", "name": "Assembly", "lat": 17.4100, "lng": 78.4732, "avg_boarding": 70, "avg_alighting": 65},
+      {"stop_id": "M016", "name": "Nampally", "lat": 17.3986, "lng": 78.4739, "avg_boarding": 120, "avg_alighting": 115},
+      {"stop_id": "M017", "name": "Gandhi Bhavan", "lat": 17.3939, "lng": 78.4780, "avg_boarding": 80, "avg_alighting": 75},
+      {"stop_id": "M018", "name": "Osmania Medical College", "lat": 17.3888, "lng": 78.4793, "avg_boarding": 100, "avg_alighting": 95},
+      {"stop_id": "M019", "name": "MG Bus Station", "lat": 17.3782, "lng": 78.4752, "avg_boarding": 250, "avg_alighting": 240},
+      {"stop_id": "M020", "name": "Malakpet", "lat": 17.3702, "lng": 78.4946, "avg_boarding": 130, "avg_alighting": 125},
+      {"stop_id": "M021", "name": "New Market", "lat": 17.3664, "lng": 78.5063, "avg_boarding": 90, "avg_alighting": 85},
+      {"stop_id": "M022", "name": "Musarambagh", "lat": 17.3613, "lng": 78.5162, "avg_boarding": 80, "avg_alighting": 75},
+      {"stop_id": "M023", "name": "Dilsukhnagar", "lat": 17.3685, "lng": 78.5254, "avg_boarding": 200, "avg_alighting": 195},
+      {"stop_id": "M024", "name": "Chaitanyapuri", "lat": 17.3671, "lng": 78.5391, "avg_boarding": 100, "avg_alighting": 95},
+      {"stop_id": "M025", "name": "Victoria Memorial", "lat": 17.3643, "lng": 78.5500, "avg_boarding": 80, "avg_alighting": 75},
+      {"stop_id": "M026", "name": "LB Nagar", "lat": 17.3481, "lng": 78.5536, "avg_boarding": 20, "avg_alighting": 280}
+    ]
+  },
+  {
+    "route_id": "METRO-RED",
+    "route_name": "Ameerpet to Nagole",
+    "transport_mode": "Metro",
+    "total_distance_km": 16.1,
+    "avg_journey_time_min": 28,
+    "fare_inr": 40,
+    "stops": [
+      {"stop_id": "R001", "name": "Ameerpet", "lat": 17.4374, "lng": 78.4487, "avg_boarding": 320, "avg_alighting": 50},
+      {"stop_id": "R002", "name": "S R Nagar", "lat": 17.4376, "lng": 78.4471, "avg_boarding": 80, "avg_alighting": 70},
+      {"stop_id": "R003", "name": "Ameerpet Metro", "lat": 17.4375, "lng": 78.4489, "avg_boarding": 60, "avg_alighting": 55},
+      {"stop_id": "R004", "name": "Panjagutta", "lat": 17.4262, "lng": 78.4490, "avg_boarding": 100, "avg_alighting": 90},
+      {"stop_id": "R005", "name": "Begumpet", "lat": 17.4399, "lng": 78.4628, "avg_boarding": 120, "avg_alighting": 110},
+      {"stop_id": "R006", "name": "Paradise Metro", "lat": 17.4326, "lng": 78.4713, "avg_boarding": 90, "avg_alighting": 80},
+      {"stop_id": "R007", "name": "Secunderabad West", "lat": 17.4340, "lng": 78.4982, "avg_boarding": 110, "avg_alighting": 100},
+      {"stop_id": "R008", "name": "Secunderabad East", "lat": 17.4399, "lng": 78.5046, "avg_boarding": 85, "avg_alighting": 80},
+      {"stop_id": "R009", "name": "Mettuguda", "lat": 17.4282, "lng": 78.5256, "avg_boarding": 70, "avg_alighting": 65},
+      {"stop_id": "R010", "name": "Tarnaka", "lat": 17.4195, "lng": 78.5376, "avg_boarding": 65, "avg_alighting": 60},
+      {"stop_id": "R011", "name": "Habsiguda", "lat": 17.4039, "lng": 78.5462, "avg_boarding": 75, "avg_alighting": 70},
+      {"stop_id": "R012", "name": "NGRI", "lat": 17.3975, "lng": 78.5499, "avg_boarding": 55, "avg_alighting": 50},
+      {"stop_id": "R013", "name": "Stadium", "lat": 17.3959, "lng": 78.5519, "avg_boarding": 80, "avg_alighting": 75},
+      {"stop_id": "R014", "name": "Uppal", "lat": 17.3985, "lng": 78.5591, "avg_boarding": 100, "avg_alighting": 95},
+      {"stop_id": "R015", "name": "Nagole", "lat": 17.3857, "lng": 78.5673, "avg_boarding": 20, "avg_alighting": 310}
+    ]
+  },
+  {
+    "route_id": "MMTS-1",
+    "route_name": "Lingampally to Secunderabad",
+    "transport_mode": "Train",
+    "total_distance_km": 25.0,
+    "avg_journey_time_min": 50,
+    "fare_inr": 30,
+    "stops": [
+      {"stop_id": "T001", "name": "Lingampally", "lat": 17.4856, "lng": 78.3186, "avg_boarding": 280, "avg_alighting": 20},
+      {"stop_id": "T002", "name": "Bharat Nagar", "lat": 17.4428, "lng": 78.3848, "avg_boarding": 120, "avg_alighting": 80},
+      {"stop_id": "T003", "name": "Borabanda", "lat": 17.4482, "lng": 78.4067, "avg_boarding": 90, "avg_alighting": 70},
+      {"stop_id": "T004", "name": "Necklace Road", "lat": 17.4249, "lng": 78.4601, "avg_boarding": 70, "avg_alighting": 60},
+      {"stop_id": "T005", "name": "Lakdi-ka-pul", "lat": 17.4146, "lng": 78.4668, "avg_boarding": 80, "avg_alighting": 75},
+      {"stop_id": "T006", "name": "Malakpet", "lat": 17.3702, "lng": 78.4946, "avg_boarding": 60, "avg_alighting": 90},
+      {"stop_id": "T007", "name": "Begumpet", "lat": 17.4399, "lng": 78.4628, "avg_boarding": 110, "avg_alighting": 100},
+      {"stop_id": "T008", "name": "Secunderabad", "lat": 17.4399, "lng": 78.4983, "avg_boarding": 30, "avg_alighting": 300}
+    ]
+  }
+]

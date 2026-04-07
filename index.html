@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TransitAI Dashboard</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet.js -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"/>
+    
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --highlight: #00d4ff;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #e17055;
+            --text-light: #dfe6e9;
+            --text-muted: #636e72;
+            --bg: #0d0d1a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-light);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+
+        /* Typography & Utility */
+        .cyan-glow { box-shadow: 0 0 15px rgba(0, 212, 255, 0.3); }
+        .text-cyan { color: var(--highlight); }
+        .text-success { color: var(--success); }
+        .text-warning { color: var(--warning); }
+        .text-danger { color: var(--danger); }
+        
+        .glass-card {
+            background: rgba(22, 33, 62, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Sidebar */
+        #sidebar {
+            width: 260px;
+            background-color: var(--primary);
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #1f2937;
+            transition: width 0.3s;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            padding: 24px 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-light);
+            border-bottom: 1px solid #1f2937;
+        }
+
+        .nav-link {
+            padding: 16px 20px;
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 1rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+        }
+        
+        .nav-link i { width: 20px; text-align: center; }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--highlight);
+            background: rgba(0, 212, 255, 0.05);
+            border-left-color: var(--highlight);
+        }
+
+        .sys-status {
+            margin-top: auto;
+            padding: 20px;
+            border-top: 1px solid #1f2937;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--success);
+            box-shadow: 0 0 8px var(--success);
+        }
+        .dot.offline { background-color: var(--danger); box-shadow: 0 0 8px var(--danger); }
+
+        /* Main Content */
+        #main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        #topbar {
+            height: 70px;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1f2937;
+            background: rgba(13, 13, 26, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .badge {
+            background: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.4s ease;
+            gap: 20px;
+        }
+        .page.active { display: flex; flex-direction: column; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Grid System */
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+        .stat-val { font-size: 2rem; font-weight: 700; color: var(--text-light); margin: 10px 0; }
+        .stat-label { font-size: 0.9rem; color: var(--text-muted); }
+
+        /* Chat UI */
+        .chat-container { display: flex; height: 75vh; gap: 20px; }
+        .chat-sidebar { width: 40%; display: flex; flex-direction: column; gap: 15px; }
+        .chat-main { width: 60%; display: flex; flex-direction: column; gap: 15px; }
+        
+        .chat-chip {
+            background: var(--secondary);
+            border: 1px solid var(--accent);
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        .chat-chip:hover { border-color: var(--highlight); background: rgba(0, 212, 255, 0.1); }
+
+        .chat-window {
+            flex: 1;
+            background: var(--secondary);
+            border-radius: 12px;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .msg { display: flex; gap: 15px; max-width: 85%; }
+        .msg.bot { align-self: flex-start; }
+        .msg.user { align-self: flex-end; flex-direction: row-reverse; }
+        
+        .avatar { width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px;}
+        .msg.bot .avatar { background: var(--accent); color: var(--highlight); }
+        .msg.user .avatar { background: var(--highlight); color: #000; }
+        
+        .bubble { padding: 15px; border-radius: 12px; background: #1f2937; line-height: 1.5; font-size: 0.95rem; }
+        .msg.user .bubble { background: rgba(0, 212, 255, 0.15); border: 1px solid var(--highlight); }
+
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+        .chat-input textarea {
+            flex: 1;
+            padding: 15px;
+            background: var(--primary);
+            border: 1px solid #1f2937;
+            border-radius: 8px;
+            color: #fff;
+            resize: none;
+            outline: none;
+            font-family: inherit;
+        }
+        .chat-input textarea:focus { border-color: var(--highlight); }
+        .btn {
+            background: var(--highlight);
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .btn:hover { background: #00e0ff; transform: scale(1.02); }
+        .btn-outline { background: transparent; color: var(--highlight); border: 1px solid var(--highlight); }
+        .btn-outline:hover { background: rgba(0, 212, 255, 0.1); }
+
+        /* Map */
+        #map { height: 60vh; border-radius: 12px; width: 100%; z-index: 1;}
+
+        /* Controls */
+        select, input {
+            background: var(--primary);
+            color: white;
+            border: 1px solid #1f2937;
+            padding: 10px;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        #offline-banner {
+            display: none;
+            background: var(--danger);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="sidebar">
+        <div class="logo-container">
+            <i class="fa-solid fa-train-subway text-cyan"></i>
+            Transit<span class="text-cyan">AI</span>
+        </div>
+        
+        <nav style="margin-top: 20px;">
+            <a class="nav-link active" onclick="switchPage('page-dashboard')"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a class="nav-link" onclick="switchPage('page-ai')"><i class="fa-solid fa-robot"></i> AI Query Assistant</a>
+            <a class="nav-link" onclick="switchPage('page-map')"><i class="fa-solid fa-map"></i> Route Map</a>
+            <a class="nav-link" onclick="switchPage('page-analytics')"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+            <a class="nav-link" onclick="switchPage('page-sustainability')"><i class="fa-solid fa-leaf"></i> Sustainability</a>
+            <a class="nav-link" onclick="switchPage('page-data')"><i class="fa-solid fa-database"></i> Data Management</a>
+        </nav>
+
+        <div class="sys-status" id="sys-status">
+            <div class="dot"></div> Server Connected
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div id="offline-banner">⚠️ Backend API (localhost:8000) is Offline. Showing cached demo data.</div>
+        
+        <div id="topbar">
+            <h2 id="page-title">Dashboard</h2>
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <div class="badge"><i class="fa-solid fa-location-dot"></i> City: Hyderabad</div>
+                <div id="clock" style="font-family: monospace; color: var(--text-muted);">10:00:00 AM</div>
+                <button class="btn btn-outline" style="padding: 6px 12px;" onclick="refreshData()"><i class="fa-solid fa-rotate-right"></i></button>
+            </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="page-dashboard" class="page active">
+            <div class="grid-4">
+                <div class="glass-card cyan-glow">
+                    <div class="stat-label">Total Routes</div>
+                    <div class="stat-val" id="dash-routes">Loading...</div>
+                    <div class="text-success" style="font-size: 0.8rem;"><i class="fas fa-arrow-up"></i> Active globally</div>
+                </div>
+                <div class="glass-card">
+                    <div class="stat-label">Passengers Today</div>
+                    <div class="stat-val" id="dash-pax">Loading...</div>
+                    <div class="text-success" style="font-size: 0.8rem;"><i class="fas fa-arrow-up"></i> 12% vs last week</div>
+                </div>
+                <div class="glass-card">
+                    <div class="stat-label">Peak Hours</div>
+                    <div class="stat-val" style="font-size: 1.2rem; margin: 20px 0;" id="dash-peak">Loading...</div>
+                </div>
+                <div class="glass-card">
+                    <div class="stat-label">CO₂ Saved (kg)</div>
+                    <div class="stat-val text-success" id="dash-co2">Loading...</div>
+                    <div class="text-success" style="font-size: 0.8rem;"><i class="fas fa-arrow-up"></i> This week</div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="glass-card">
+                    <h3>Passenger Demand by Hour</h3>
+                    <canvas id="chart-demand"></canvas>
+                </div>
+                <div class="glass-card">
+                    <h3>Top 5 Busiest Routes</h3>
+                    <canvas id="chart-top-routes"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI QUERY -->
+        <div id="page-ai" class="page">
+            <div class="chat-container">
+                <div class="chat-sidebar">
+                    <div class="glass-card" style="flex: 1; display:flex; flex-direction:column; gap:10px;">
+                        <h3>Suggested Queries</h3>
+                        <div class="chat-chip" onclick="fillChat('How to reduce peak hour overcrowding?')">"How to reduce peak hour overcrowding?"</div>
+                        <div class="chat-chip" onclick="fillChat('Which routes need more buses?')">"Which routes need more buses?"</div>
+                        <div class="chat-chip" onclick="fillChat('What is the fastest way from Central Station to Airport?')">"Fastest way: Central Station to Airport?"</div>
+                        <div class="chat-chip" onclick="fillChat('How to lower carbon emissions?')">"How to lower carbon emissions?"</div>
+                    </div>
+                </div>
+                <div class="chat-main" style="flex:1;">
+                    <div class="chat-window glass-card" id="chat-win">
+                        <div class="msg bot">
+                            <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                            <div class="bubble">Hello! I am TransitAI, your local Ollama-powered RAG assistant. Ask me anything about the public transport network!</div>
+                        </div>
+                    </div>
+                    <div class="chat-input glass-card" style="padding: 10px;">
+                        <textarea id="ai-input" rows="2" placeholder="Ask AI..." onkeydown="if(event.key === 'Enter' && !event.shiftKey) { sendMsg(); event.preventDefault(); }"></textarea>
+                        <button class="btn" onclick="sendMsg()"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROUTE MAP -->
+        <div id="page-map" class="page">
+            <div class="glass-card" style="display:flex; gap:10px; align-items:center;">
+                From: <select id="opt-source"></select>
+                To: <select id="opt-dest"></select>
+                <button class="btn" onclick="optimizeRoute()">Find Optimized Route</button>
+            </div>
+            <div id="map" class="glass-card"></div>
+            <div id="map-results" class="glass-card text-cyan" style="display:none;"></div>
+        </div>
+
+        <!-- ANALYTICS -->
+        <div id="page-analytics" class="page">
+            <div class="grid-2">
+                 <div class="glass-card">
+                    <h3>Transport Mode Split</h3>
+                    <canvas id="chart-pie"></canvas>
+                </div>
+                <div class="glass-card">
+                    <h3>Carbon Emissions vs Optimization</h3>
+                    <canvas id="chart-emissions"></canvas>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- SUSTAINABILITY -->
+        <div id="page-sustainability" class="page">
+            <div class="glass-card" style="text-align: center; border-color: var(--success); padding: 40px;">
+                <h1>🌍 Hyderabad Transport AI is Saving the Planet</h1>
+                <h1 class="text-success" style="font-size: 3rem; margin:20px 0;" id="sus-hero">Loading...</h1>
+                <p>kg CO₂ Saved This Month</p>
+            </div>
+            
+            <div class="grid-3">
+                <div class="glass-card" style="text-align:center;">
+                    <i class="fa-solid fa-leaf text-success" style="font-size:3rem;"></i>
+                    <h2 style="margin-top:10px;" id="sus-co2">0</h2>
+                    <p class="text-muted">Total CO₂ Saved (kg)</p>
+                </div>
+                <div class="glass-card" style="text-align:center;">
+                    <i class="fa-solid fa-gas-pump text-highlight" style="font-size:3rem;"></i>
+                    <h2 style="margin-top:10px;" id="sus-fuel">0</h2>
+                    <p class="text-muted">Fuel Saved (liters)</p>
+                </div>
+                <div class="glass-card" style="text-align:center;">
+                    <i class="fa-solid fa-bus text-cyan" style="font-size:3rem;"></i>
+                    <h2 style="margin-top:10px;" id="sus-buses">0</h2>
+                    <p class="text-muted">Routes Optimized</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DATA -->
+        <div id="page-data" class="page">
+            <div class="grid-2">
+                <div class="glass-card text-center" style="padding:40px;">
+                    <i class="fa-solid fa-cloud-arrow-up" style="font-size:3rem; margin-bottom:15px; color:var(--highlight)"></i>
+                    <h3>Data Ingestion Sync</h3>
+                    <p class="text-muted" style="margin-bottom:20px;">Force reload the ChromaDB vector embeddings.</p>
+                    <button class="btn" style="margin: 0 auto;" onclick="ingestData()">Ingest Samples</button>
+                    <p id="ingest-res" class="text-success" style="margin-top:10px;"></p>
+                </div>
+                <div class="glass-card">
+                    <h3>System Services</h3>
+                    <ul style="list-style:none; line-height:2.5; margin-top:10px;">
+                        <li><i class="fa-solid fa-circle text-success"></i> ChromaDB (Port: local/in-memory)</li>
+                        <li><i class="fa-solid fa-circle text-success"></i> Ollama Context (Engine: llama3.2)</li>
+                        <li><i class="fa-solid fa-circle text-success"></i> FastAPI Backend (Port: 8000)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+
+    <script>
+        const API_URL = "http://localhost:8000/api";
+        let isOffline = false;
+
+        // UI Routing Navigation
+        function switchPage(pageId) {
+            document.querySelectorAll('.page').forEach(e => e.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(e => e.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            event.currentTarget.classList.add('active');
+            document.getElementById('page-title').innerText = event.currentTarget.innerText.trim();
+            
+            if (pageId === 'page-map' && typeof map !== 'undefined') {
+                setTimeout(() => map.invalidateSize(), 150);
+            }
+        }
+
+        // Clock Update
+        setInterval(() => {
+            document.getElementById('clock').innerText = new Date().toLocaleTimeString();
+        }, 1000);
+
+
+
+        async function fetchAPI(endpoint, options = {}) {
+            try {
+                const res = await fetch(`${API_URL}${endpoint}`, options);
+                document.getElementById("offline-banner").style.display = "none";
+                document.getElementById("sys-status").innerHTML = '<div class="dot"></div> Server Connected';
+                return await res.json();
+            } catch (err) {
+                document.getElementById("offline-banner").style.display = "block";
+                document.getElementById("sys-status").innerHTML = '<div class="dot offline"></div> Server Offline';
+                console.warn("API Error:", err);
+                return null;
+            }
+        }
+
+        // Data Loaders
+        async function refreshData() {
+            // Dashboard
+            const data = await fetchAPI('/dashboard');
+            if(data) {
+                document.getElementById('dash-routes').innerText = data.total_routes;
+                document.getElementById('dash-pax').innerText = data.total_passengers_today;
+                document.getElementById('dash-peak').innerText = data.peak_hours;
+                
+                initCharts(data);
+            }
+            
+            // Sustainability
+            const sus = await fetchAPI('/sustainability');
+            if(sus) {
+                document.getElementById('dash-co2').innerText = parseInt(sus.co2_saved_kg);
+                document.getElementById('sus-co2').innerText = sus.co2_saved_kg.toFixed(1);
+                document.getElementById('sus-hero').innerText = sus.co2_saved_kg.toFixed(1);
+                document.getElementById('sus-fuel').innerText = sus.fuel_saved_liters;
+                document.getElementById('sus-buses').innerText = sus.buses_optimized;
+            }
+
+        }
+
+        // Charts Init
+        let c1, c2, c3, c4;
+        function initCharts(data) {
+            Chart.defaults.color = "#dfe6e9";
+            if(c1) c1.destroy();
+            c1 = new Chart(document.getElementById('chart-demand'), {
+                type: 'line',
+                data: {
+                    labels: Array.from({length:24}, (_,i)=>`${i}:00`),
+                    datasets: [{
+                        label: 'Passengers',
+                        data: data.hourly_demand,
+                        borderColor: '#00d4ff',
+                        backgroundColor: 'rgba(0, 212, 255, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                }
+            });
+
+            if(c2) c2.destroy();
+            c2 = new Chart(document.getElementById('chart-top-routes'), {
+                type: 'bar',
+                data: {
+                    labels: data.top_routes.map(x=>x.name.split(' to ')[1]),
+                    datasets: [{
+                        label: 'Counts',
+                        data: data.top_routes.map(x=>x.count),
+                        backgroundColor: '#0f3460'
+                    }]
+                }
+            });
+
+            // Analytics pie
+            if(c3) c3.destroy();
+            c3 = new Chart(document.getElementById('chart-pie'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Bus', 'Metro', 'Train'],
+                    datasets: [{ data: [45, 35, 20], backgroundColor: ['#00d4ff','#0f3460','#00b894'] }]
+                }
+            });
+
+            // Analytics Line
+             if(c4) c4.destroy();
+            c4 = new Chart(document.getElementById('chart-emissions'), {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    datasets: [{
+                        label: 'CO2 Emitted (kg)',
+                        data: [5000, 4800, 4200, 3900],
+                        borderColor: '#00b894', fill:false
+                    }]
+                }
+            });
+        }
+
+        // Map Init & Drawing
+        var map = L.map('map').setView([17.4399, 78.4500], 11);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap &copy; CARTO'
+        }).addTo(map);
+
+        let activeRouteLayer = null;
+        let globalCoords = {};
+
+        // Populate dropdowns and draw Map Geometry from Backend
+        async function loadSelectors() {
+            const data = await fetchAPI('/routes');
+            if(data && data.stations) {
+                const src = document.getElementById('opt-source');
+                const dest = document.getElementById('opt-dest');
+                src.innerHTML = ''; dest.innerHTML = '';
+                data.stations.forEach(s => {
+                    src.innerHTML += `<option>${s}</option>`;
+                    dest.innerHTML += `<option>${s}</option>`;
+                });
+                dest.selectedIndex = Math.min(1, data.stations.length-1);
+                
+                // Draw map layout
+                if(data.geometry) {
+                    globalCoords = data.geometry.coords;
+                    
+                    data.geometry.edges.forEach(e => {
+                        const latlngs = [globalCoords[e[0]], globalCoords[e[1]]];
+                        L.polyline(latlngs, {color: e[2], weight: 3, opacity: 0.6}).addTo(map);
+                    });
+
+                    Object.keys(globalCoords).forEach(station => {
+                        L.circleMarker(globalCoords[station], {radius: 4, color: '#fff', fillColor: '#0f3460', fillOpacity: 1}).addTo(map).bindPopup(station);
+                    });
+                }
+            }
+        }
+        loadSelectors();
+
+        // Routing Map Optimization
+        async function optimizeRoute() {
+            const src = document.getElementById('opt-source').value;
+            const dest = document.getElementById('opt-dest').value;
+            
+            const res = await fetchAPI('/optimize', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({source: src, destination: dest})
+            });
+
+            const out = document.getElementById('map-results');
+            out.style.display = 'block';
+            if(res && res.route_plan) {
+                out.innerHTML = `<i class="fa-solid fa-check"></i> Optimized Route Found: ${res.route_plan.routes_used.join(" ➔ ")} <br> Estimated time: ${res.route_plan.estimated_time_minutes} min`;
+                
+                // Draw Active High-Vis Route
+                if(activeRouteLayer) map.removeLayer(activeRouteLayer);
+                const pathPnts = res.route_plan.path.map(n => globalCoords[n]);
+                activeRouteLayer = L.polyline(pathPnts, {color: '#00d4ff', weight: 6, opacity: 1}).addTo(map);
+                map.flyToBounds(activeRouteLayer.getBounds(), {padding: [50, 50]});
+
+            } else {
+                out.innerHTML = `<i class="fa-solid fa-x"></i> Failed to find route between these points.`;
+            }
+        }
+
+        // AI Chat UI
+        function fillChat(msg) { document.getElementById('ai-input').value = msg; }
+        
+        async function sendMsg() {
+            const input = document.getElementById('ai-input');
+            const txt = input.value.trim();
+            if(!txt) return;
+            
+            const win = document.getElementById('chat-win');
+            // Add user msg
+            win.innerHTML += `<div class="msg user"><div class="avatar"><i class="fa-solid fa-user"></i></div><div class="bubble">${txt}</div></div>`;
+            input.value = "";
+            win.scrollTop = win.scrollHeight;
+
+            // Wait indicator
+            const id = 'loader-'+Date.now();
+            win.innerHTML += `<div class="msg bot" id="${id}"><div class="avatar"><i class="fa-solid fa-robot"></i></div><div class="bubble"><i class="fa-solid fa-circle-notch fa-spin"></i> Thinking (RAG)...</div></div>`;
+            win.scrollTop = win.scrollHeight;
+
+            // API Call
+            const res = await fetchAPI('/query', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({question: txt})
+            });
+
+            document.getElementById(id).remove();
+            
+            const answer = res ? res.answer : "I'm offline right now, but normally I would consult the RAG Database to answer this.";
+            
+            win.innerHTML += `<div class="msg bot"><div class="avatar"><i class="fa-solid fa-robot"></i></div><div class="bubble">${answer}</div></div>`;
+            win.scrollTop = win.scrollHeight;
+        }
+
+
+
+        // Data Ingest
+        async function ingestData() {
+            document.getElementById('ingest-res').innerText = "Syncing with ChromaDB...";
+            const res = await fetchAPI('/ingest', {method: 'POST'});
+            if(res) document.getElementById('ingest-res').innerHTML = `<i class="fa-solid fa-check"></i> Successfully loaded mock data documents.`;
+        }
+
+        async function testInject() {
+             await fetch("http://localhost:8000/simulate_alert", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    message: "TEST DISRUPTION: Sudden congestion at Central Station.",
+                    affected_routes: ["Central Station to North Park"]
+                })
+             });
+             fetchAlerts();
+        }
+
+        // Fire initial load
+        refreshData();
+    </script>
+</body>
+</html>
